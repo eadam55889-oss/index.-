@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذكرى خالدة</title>
+    <style>
+        /* إعدادات الخلفية والخط */
+        body {
+            background-color: #fdfdf0; /* أبيض مائل للصفرة */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #5d4037;
+        }
+
+        /* حاوية القفل (الباسورد) */
+        #login-screen {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        input[type="password"] {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #d7ccc8;
+            outline: none;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #ad1457; }
+
+        /* حاوية العداد الرومانسية */
+        #main-content {
+            display: none;
+            text-align: center;
+        }
+
+        h1 { font-style: italic; color: #880e4f; margin-bottom: 30px; }
+
+        .counter-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 80px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #f8bbd0;
+        }
+
+        .number { font-size: 35px; font-weight: bold; color: #d81b60; display: block; }
+        .label { font-size: 14px; color: #795548; }
+
+        /* إضافة قلوب متطايرة بسيطة */
+        .heart {
+            position: absolute;
+            color: #ff80ab;
+            font-size: 20px;
+            animation: float 5s infinite ease-in;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>أدخل كلمة السر لرؤية عدادنا ❤️</h2>
+        <input type="password" id="passInput" placeholder="أدخل الرمز هنا...">
+        <br>
+        <button onclick="checkPass()">فتح</button>
+        <p id="error" style="color: red; display: none; margin-top: 10px;">الرمز غير صحيح!</p>
+    </div>
+
+    <div id="main-content">
+        <h1>لحظاتنا معاً...</h1>
+        <div class="counter-container">
+            <div class="box"><span id="years" class="number">0</span><span class="label">سنين</span></div>
+            <div class="box"><span id="days" class="number">0</span><span class="label">أيام</span></div>
+            <div class="box"><span id="hours" class="number">0</span><span class="label">ساعات</span></div>
+            <div class="box"><span id="minutes" class="number">0</span><span class="label">دقائق</span></div>
+            <div class="box"><span id="seconds" class="number">0</span><span class="label">ثواني</span></div>
+        </div>
+    </div>
+
+    <script>
+        // التحقق من الباسورد
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === "55555") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                startCounter();
+                createHearts();
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        // دالة العداد
+        function startCounter() {
+            // التاريخ المستهدف: 27 مارس 2025 الساعة 4:00 م (16:00)
+            const startDate = new Date('March 27, 2025 16:00:00').getTime();
+
+            setInterval(function() {
+                const now = new Date().getTime();
+                const distance = now - startDate;
+
+                // الحسابات الزمنية
+                const msPerSecond = 1000;
+                const msPerMinute = msPerSecond * 60;
+                const msPerHour = msPerMinute * 60;
+                const msPerDay = msPerHour * 24;
+                const msPerYear = msPerDay * 365.25;
+
+                const years = Math.floor(distance / msPerYear);
+                const days = Math.floor((distance % msPerYear) / msPerDay);
+                const hours = Math.floor((distance % msPerDay) / msPerHour);
+                const minutes = Math.floor((distance % msPerHour) / msPerMinute);
+                const seconds = Math.floor((distance % msPerMinute) / msPerSecond);
+
+                // عرض النتائج
+                document.getElementById("years").innerText = years;
+                document.getElementById("days").innerText = days;
+                document.getElementById("hours").innerText = hours;
+                document.getElementById("minutes").innerText = minutes;
+                document.getElementById("seconds").innerText = seconds;
+            }, 1000);
+        }
+
+        // تأثير القلوب المتطايرة
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
